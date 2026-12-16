@@ -13,5 +13,15 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Moonshot Kimi integration, created from the Gladys JavaScript template.
+- AI provider (`type: "ai"`): every Gladys AI request (chat, intent router, scenes, weekly digest) is answered by Moonshot's Kimi models, with a main and a fast model.
+- Configuration: API key, international or China platform, models, temperature and timeout.
+
+### Changed
+
+- SDK `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
+
+### Removed
+
+- The template's demo devices, weather example, scene trigger, scene action and widget: an AI provider has none.
 
 [Unreleased]: https://github.com/gboulvin/gladys-moonshot-kimi/commits/main

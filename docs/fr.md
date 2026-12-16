@@ -1,21 +1,28 @@
 # Moonshot Kimi
 
-Intégration Moonshot Kimi pour Gladys Assistant.
+Utilisez les modèles Kimi de [Moonshot AI](https://www.moonshot.ai) comme intelligence artificielle de votre assistant Gladys. C'est un service cloud : il faut une connexion internet et une clé d'API Moonshot.
 
 ## Installation
 
-1. Dans Gladys, ouvrez **Intégrations**, puis le store des intégrations externes.
+1. Dans Gladys, ouvrez **Intégrations**, puis la boutique des intégrations externes.
 2. Cherchez **Moonshot Kimi** et cliquez sur **Installer**.
-3. Attendez que le conteneur démarre : l'intégration apparaît dans la liste.
+3. Attendez le démarrage du conteneur.
 
 ## Configuration
 
-Ouvrez l'onglet **Configuration** de l'intégration et remplissez les champs demandés. Chaque champ est expliqué directement à l'écran. Enregistrez : l'intégration se connecte et affiche son état.
+1. Créez une clé d'API sur la [plateforme Moonshot](https://platform.moonshot.ai/console/api-keys).
+2. Dans l'onglet **Configuration** de l'intégration, collez-la dans **Clé d'API** et choisissez la plateforme qui l'a émise (internationale ou Chine).
+3. Si besoin, changez le **modèle principal** (chat et scènes), le **modèle rapide** (aiguillage de chaque message vers son intention), la température et le délai maximal.
+4. Enregistrez, puis sélectionnez **Moonshot Kimi** comme fournisseur d'IA dans les réglages d'intelligence artificielle de Gladys.
 
 ## Utilisation
 
-Les appareils trouvés par l'intégration apparaissent dans Gladys. Vous pouvez les ajouter à vos tableaux de bord et les utiliser dans vos scènes.
+Une fois sélectionnée, toutes les requêtes d'IA de Gladys passent par Kimi : le chat, l'aiguillage des intentions, l'action de scène `ai.ask` et le résumé hebdomadaire. L'intégration n'a ni appareils, ni déclencheurs, ni actions de scène, ni widgets : elle répond seulement à Gladys.
+
+## Confidentialité
+
+Moonshot voit chaque message du chat, l'historique et les états d'appareils utiles à la réponse. Gladys ne bascule jamais vers un autre fournisseur si Kimi est indisponible : la réponse nomme le problème.
 
 ## Aide
 
-Une question ou un problème ? Posez-la sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez une issue sur le [dépôt GitHub](https://github.com/gboulvin/gladys-moonshot-kimi/issues).
+Une question ou un problème ? Demandez sur le [forum de la communauté Gladys](https://community.gladysassistant.com) ou ouvrez un ticket sur le [dépôt GitHub](https://github.com/gboulvin/gladys-moonshot-kimi/issues).
