@@ -1,179 +1,184 @@
 {
   "manifest_version": 1,
-  "type": "device",
+  "type": "ai",
   "name": "Moonshot Kimi",
   "description": {
-    "en": "Modèles Kimi",
-    "fr": "Intégration Moonshot Kimi pour Gladys Assistant.",
-    "de": "Moonshot Kimi-Integration für Gladys Assistant.",
-    "es": "Integración de Moonshot Kimi para Gladys Assistant."
+    "en": "Use Moonshot's Kimi models as the AI behind your Gladys assistant.",
+    "fr": "Utilisez les modèles Kimi de Moonshot comme IA de votre assistant Gladys.",
+    "de": "Nutzen Sie die Kimi-Modelle von Moonshot als KI Ihres Gladys-Assistenten.",
+    "es": "Use los modelos Kimi de Moonshot como IA de su asistente Gladys."
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-moonshot-kimi:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-moonshot-kimi/main/cover.png",
   "categories": ["assistants"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Create an API key on the Moonshot platform. Once selected as AI provider in Gladys, every chat message, its history and the device states needed to answer are sent to Moonshot.",
+        "fr": "Créez une clé d'API sur la plateforme Moonshot. Une fois choisie comme fournisseur d'IA dans Gladys, chaque message du chat, son historique et les états d'appareils utiles sont envoyés à Moonshot.",
+        "de": "Erstellen Sie einen API-Schlüssel auf der Moonshot-Plattform. Ist die Integration in Gladys als KI-Anbieter gewählt, werden jede Chat-Nachricht, der Verlauf und die nötigen Gerätezustände an Moonshot gesendet.",
+        "es": "Cree una clave de API en la plataforma de Moonshot. Una vez elegida como proveedor de IA en Gladys, cada mensaje del chat, su historial y los estados de dispositivos necesarios se envían a Moonshot."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://platform.moonshot.ai/console/api-keys",
+          "label": {
+            "en": "Moonshot API keys",
+            "fr": "Clés d'API Moonshot",
+            "de": "Moonshot-API-Schlüssel",
+            "es": "Claves de API de Moonshot"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
+      "key": "api_key",
+      "type": "secret",
+      "label": { "en": "API key", "fr": "Clé d'API", "de": "API-Schlüssel", "es": "Clave de API" },
       "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+        "en": "Your Moonshot API key (starts with sk-).",
+        "fr": "Votre clé d'API Moonshot (commence par sk-).",
+        "de": "Ihr Moonshot-API-Schlüssel (beginnt mit sk-).",
+        "es": "Su clave de API de Moonshot (empieza por sk-)."
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
+      "key": "base_url",
       "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "label": {
+        "en": "Moonshot platform",
+        "fr": "Plateforme Moonshot",
+        "de": "Moonshot-Plattform",
+        "es": "Plataforma de Moonshot"
+      },
+      "description": {
+        "en": "The API key only works on the platform where it was created.",
+        "fr": "La clé d'API ne fonctionne que sur la plateforme où elle a été créée.",
+        "de": "Der API-Schlüssel funktioniert nur auf der Plattform, auf der er erstellt wurde.",
+        "es": "La clave de API solo funciona en la plataforma donde se creó."
+      },
       "required": false,
-      "default": "celsius",
+      "default": "https://api.moonshot.ai/v1",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
-      "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
         {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
-    }
-  ],
-  "scene_triggers": [
-    {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
-      "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
-      },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "value": "https://api.moonshot.ai/v1",
+          "label": {
+            "en": "International (moonshot.ai)",
+            "fr": "International (moonshot.ai)",
+            "de": "International (moonshot.ai)",
+            "es": "Internacional (moonshot.ai)"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
-        }
-      ],
-      "variables": [
-        {
-          "key": "target",
-          "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "value": "https://api.moonshot.cn/v1",
+          "label": {
+            "en": "China (moonshot.cn)",
+            "fr": "Chine (moonshot.cn)",
+            "de": "China (moonshot.cn)",
+            "es": "China (moonshot.cn)"
+          }
         }
       ]
-    }
-  ],
-  "scene_actions": [
+    },
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "model",
+      "type": "string",
+      "label": {
+        "en": "Main model",
+        "fr": "Modèle principal",
+        "de": "Hauptmodell",
+        "es": "Modelo principal"
       },
-      "timeout_seconds": 15,
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
-        }
-      ]
-    }
-  ],
-  "widgets": [
+      "description": {
+        "en": "Kimi model used for the chat and the scenes.",
+        "fr": "Modèle Kimi utilisé pour le chat et les scènes.",
+        "de": "Kimi-Modell für den Chat und die Szenen.",
+        "es": "Modelo Kimi usado para el chat y las escenas."
+      },
+      "placeholder": {
+        "en": "e.g. kimi-k2-0905-preview",
+        "fr": "ex. kimi-k2-0905-preview",
+        "de": "z. B. kimi-k2-0905-preview",
+        "es": "p. ej. kimi-k2-0905-preview"
+      },
+      "required": false,
+      "default": "kimi-k2-0905-preview"
+    },
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "fast_model",
+      "type": "string",
+      "label": {
+        "en": "Fast model",
+        "fr": "Modèle rapide",
+        "de": "Schnelles Modell",
+        "es": "Modelo rápido"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Kimi model used to route each message to its intent: it must answer fast.",
+        "fr": "Modèle Kimi qui aiguille chaque message vers son intention : il doit répondre vite.",
+        "de": "Kimi-Modell, das jede Nachricht ihrer Absicht zuordnet: es muss schnell antworten.",
+        "es": "Modelo Kimi que dirige cada mensaje a su intención: debe responder rápido."
+      },
+      "placeholder": {
+        "en": "e.g. kimi-k2-turbo-preview",
+        "fr": "ex. kimi-k2-turbo-preview",
+        "de": "z. B. kimi-k2-turbo-preview",
+        "es": "p. ej. kimi-k2-turbo-preview"
+      },
+      "required": false,
+      "default": "kimi-k2-turbo-preview"
+    },
+    {
+      "key": "temperature",
+      "type": "number",
+      "label": {
+        "en": "Temperature",
+        "fr": "Température",
+        "de": "Temperatur",
+        "es": "Temperatura"
+      },
+      "description": {
+        "en": "Creativity of the answers, from 0 (precise) to 1 (creative).",
+        "fr": "Créativité des réponses, de 0 (précis) à 1 (créatif).",
+        "de": "Kreativität der Antworten, von 0 (präzise) bis 1 (kreativ).",
+        "es": "Creatividad de las respuestas, de 0 (preciso) a 1 (creativo)."
+      },
+      "required": false,
+      "default": 0.6,
+      "min": 0,
+      "max": 1
+    },
+    {
+      "key": "timeout_seconds",
+      "type": "number",
+      "label": {
+        "en": "Timeout (s)",
+        "fr": "Délai maximal (s)",
+        "de": "Zeitlimit (s)",
+        "es": "Tiempo máximo (s)"
+      },
+      "description": {
+        "en": "How long to wait for Kimi before giving up, in seconds.",
+        "fr": "Temps d'attente maximal de Kimi avant d'abandonner, en secondes.",
+        "de": "Wie lange auf Kimi gewartet wird, bevor abgebrochen wird, in Sekunden.",
+        "es": "Tiempo máximo de espera de Kimi antes de rendirse, en segundos."
+      },
+      "required": false,
+      "default": 100,
+      "min": 5,
+      "max": 110
     }
   ]
 }

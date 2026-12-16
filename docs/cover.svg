@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#1b2a5a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <circle cx="400" cy="200" r="95" fill="#f4f6ff"/>
+  <circle cx="440" cy="170" r="80" fill="#1b2a5a"/>
+  <circle cx="470" cy="120" r="5" fill="#f4f6ff"/>
+  <circle cx="520" cy="190" r="3" fill="#f4f6ff"/>
+  <circle cx="290" cy="110" r="4" fill="#f4f6ff"/>
+  <circle cx="320" cy="300" r="3" fill="#f4f6ff"/>
+  <text x="400" y="395" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="78" font-weight="bold" fill="#ffffff">Moonshot Kimi</text>
+  <text x="400" y="450" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="30" fill="#9fb4ff">AI for Gladys Assistant</text>
+</svg>
