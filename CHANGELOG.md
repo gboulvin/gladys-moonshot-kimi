@@ -20,6 +20,8 @@ the notes of the version's GitHub Release.
 
 - SDK `@gladysassistant/integration-sdk` checked: 0.16.1 is already the latest version.
 
+- Manifest `gladys_version` raised to `>=5.3.0`, the minimum the store requires for `type: "ai"`.
+
 ### Removed
 
 - The template's demo devices, weather example, scene trigger, scene action and widget: an AI provider has none.

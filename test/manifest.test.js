@@ -30,6 +30,13 @@ function isAtLeast(version, required) {
   return true;
 }
 
+// Older Gladys releases reject manifests carrying an unknown `type`.
+test('type "ai" requires gladys_version >= 5.3.0', () => {
+  if (manifest.type === 'ai') {
+    assert.ok(isAtLeast(minGladysVersion(), [5, 3, 0]));
+  }
+});
+
 const LANGS = ['en', 'fr', 'de', 'es'];
 
 // Every multi-language object of the manifest must carry the four languages.
